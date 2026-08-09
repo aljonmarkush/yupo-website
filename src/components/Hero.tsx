@@ -22,10 +22,6 @@ export default function Hero() {
 
       {/* Hero Content */}
       <div className="relative z-20 max-w-7xl mx-auto px-6 md:px-12 w-full pt-20">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-yupo-yellow text-yupo-navy text-xs font-black tracking-widest uppercase mb-6 rounded-md shadow-lg">
-          <Sparkles size={14} /> EDITORIAL DIGITAL BRUTALISM
-        </div>
-
         <h1 className="text-5xl sm:text-7xl md:text-8xl font-black text-white tracking-tighter leading-none mb-6 font-sans">
           YOUTH <br />
           UNITED <br />
