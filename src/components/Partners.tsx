@@ -5,18 +5,18 @@ import Image from "next/image";
 import Link from "next/link";
 
 const partnersList = [
-  { name: "Cordillera Youth Center", logo: "/images/logo/Tabuk-City-Seal.png", url: "https://example.com" },
-  { name: "Local Government Units", logo: "/images/logo/YUP-O_LOGO.png", url: "https://example.com" },
-  { name: "103rd Mabalasik Battalion", logo: "/images/logo/Tabuk-City-Seal.png", url: "https://example.com" },
-  { name: "WWF Philippines", logo: "/images/logo/YUP-O_LOGO.png", url: "https://example.com" },
-  { name: "UNDP", logo: "/images/logo/Tabuk-City-Seal.png", url: "https://example.com" },
-  { name: "Good Governance Advocates", logo: "/images/logo/YUP-O_LOGO.png", url: "https://example.com" },
-  { name: "Sustainable Development Goals", logo: "/images/logo/Tabuk-City-Seal.png", url: "https://example.com" },
-  { name: "CityNet", logo: "/images/logo/YUP-O_LOGO.png", url: "https://example.com" },
-  { name: "WeGO", logo: "/images/logo/YUP-O_LOGO.png", url: "https://example.com" },
-  { name: "City of Baguio", logo: "/images/logo/Tabuk-City-Seal.png", url: "https://example.com" },
-  { name: "Safe & Sound Cities", logo: "/images/logo/YUP-O_LOGO.png", url: "https://example.com" },
-  { name: "ICLEI", logo: "/images/logo/Tabuk-City-Seal.png", url: "https://example.com" },
+  { name: "4H Club", logo: "/images/partners/4H.jpg", url: "https://www.facebook.com/4Htabukcity" },
+  { name: "Local Government Units", logo: "/images/logo/Tabuk-City-Seal.png", url: "https://www.facebook.com/TabukCityOfficialPage2022" },
+  { name: "103rd Mabalasik Battalion", logo: "/images/partners/103rd_Logo.jpg", url: "https://www.facebook.com/Mabalasik103" },
+  { name: "CDRRMO", logo: "/images/partners/CDRRMO.png", url: "https://www.facebook.com/cdrrmc.tabukcity" },
+  { name: "DICT", logo: "/images/partners/DICT.jpg", url: "https://www.facebook.com/DICTKalinga" },
+  { name: "Good Governance Advocates", logo: "/images/partners/YUP-O_LOGO.png", url: "https://example.com" },
+  { name: "Sustainable Development Goals", logo: "/images/partners/YUP-O_LOGO.png", url: "https://example.com" },
+  { name: "CityNet", logo: "/images/partners/YUP-O_LOGO.png", url: "https://example.com" },
+  { name: "WeGO", logo: "/images/partners/YUP-O_LOGO.png", url: "https://example.com" },
+  { name: "City of Baguio", logo: "/images/partners/Tabuk-City-Seal.png", url: "https://example.com" },
+  { name: "Safe & Sound Cities", logo: "/images/partners/YUP-O_LOGO.png", url: "https://example.com" },
+  { name: "ICLEI", logo: "/images/partners/Tabuk-City-Seal.png", url: "https://example.com" },
 ];
 
 export default function Partners() {
@@ -28,9 +28,9 @@ export default function Partners() {
         </h2>
       </div>
 
-      {/* Infinite Logo Marquee Carousel without pause on hover */}
+      {/* Infinite Smooth Logo Marquee */}
       <div className="relative w-full overflow-hidden flex whitespace-nowrap py-2">
-        <div className="flex animate-marquee gap-8 items-center min-w-full">
+        <div className="flex animate-marquee gap-8 items-center">
           {partnersList.concat(partnersList).map((partner, idx) => (
             <Link
               key={idx}
@@ -50,16 +50,17 @@ export default function Partners() {
         </div>
       </div>
 
-      {/* Marquee Animation Styling (Hover pause removed) */}
+      {/* Seamless Marquee Animation Styling */}
       <style jsx>{`
         @keyframes marquee {
-          0% { transform: translateX(0%); }
+          0% { transform: translateX(0); }
           100% { transform: translateX(-50%); }
         }
         .animate-marquee {
           display: flex;
           width: max-content;
-          animation: marquee 10s linear infinite;
+          animation: marquee 30s linear infinite;
+          will-change: transform;
         }
       `}</style>
     </section>

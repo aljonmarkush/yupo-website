@@ -32,26 +32,19 @@ export default function About() {
             </Link>
           </div>
 
-          {/* Right Video Showcase - Expanded Size (8 Cols) */}
+          {/* Right Video Showcase with MP4 */}
           <div className="lg:col-span-8 relative w-full aspect-video bg-yupo-navy rounded-3xl overflow-hidden shadow-2xl border border-gray-200 group">
-            <iframe
+            <video
               className="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105"
-              src="https://www.youtube.com/embed/placeholder" 
-              title="YUPO City-Wide Youth Leadership Summit"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            ></iframe>
-            
-            {/* Updated Overlay Caption */}
-            <div className="absolute inset-0 bg-yupo-navy/80 flex flex-col items-center justify-center p-8 text-center text-white pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <span className="text-xs font-mono font-bold text-yupo-yellow uppercase tracking-widest mb-3">
-                FEATURED HIGHLIGHT
-              </span>
-              <h4 className="text-2xl font-bold mb-3">City-Wide Youth Leadership Summit</h4>
-              <p className="text-sm text-gray-300 max-w-md">
-                In proud collaboration with the 103rd &ldquo;Mabalasik&rdquo; Battalion.
-              </p>
-            </div>
+              src="/images/logo/CWYLS (2).mp4"
+              controls
+              autoPlay
+              muted
+              loop
+              playsInline
+            >
+              Your browser does not support the video tag.
+            </video>
           </div>
 
         </div>
