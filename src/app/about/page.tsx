@@ -48,30 +48,33 @@ export default function AboutPage() {
 
   // Plain logos without card holder containers
   const mainPartners = [
-    "/images/logo/Tabuk-City-Seal.png",
     "/images/logo/YUP-O_LOGO.png",
-    "/images/logo/Tabuk-City-Seal.png",
     "/images/logo/YUP-O_LOGO.png",
-    "/images/logo/Tabuk-City-Seal.png",
+    "/images/logo/YUP-O_LOGO.png",
+    "/images/logo/YUP-O_LOGO.png",
+    "/images/logo/YUP-O_LOGO.png",
     "/images/logo/YUP-O_LOGO.png",
   ];
 
   const localPartners = [
     "/images/logo/YUP-O_LOGO.png",
-    "/images/logo/Tabuk-City-Seal.png",
     "/images/logo/YUP-O_LOGO.png",
-    "/images/logo/Tabuk-City-Seal.png",
+    "/images/logo/YUP-O_LOGO.png",
+    "/images/logo/YUP-O_LOGO.png",
   ];
 
   const educationalPartners = [
-    "/images/logo/Tabuk-City-Seal.png",
     "/images/logo/YUP-O_LOGO.png",
-    "/images/logo/Tabuk-City-Seal.png",
     "/images/logo/YUP-O_LOGO.png",
-    "/images/logo/Tabuk-City-Seal.png",
-    "/images/logo/Tabuk-City-Seal.png",
     "/images/logo/YUP-O_LOGO.png",
-    "/images/logo/Tabuk-City-Seal.png",
+    "/images/logo/YUP-O_LOGO.png",
+    "/images/logo/YUP-O_LOGO.png",
+    "/images/logo/YUP-O_LOGO.png",
+    "/images/logo/YUP-O_LOGO.png",
+    "/images/logo/YUP-O_LOGO.png",
+    "/images/logo/YUP-O_LOGO.png",
+    "/images/logo/YUP-O_LOGO.png",
+    "/images/logo/YUP-O_LOGO.png",
   ];
 
   return (
