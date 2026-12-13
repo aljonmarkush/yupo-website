@@ -33,7 +33,7 @@ export default function LeadershipPage() {
         facebook: "https://www.facebook.com/whateveryen005",
         twitter: "#",
         instagram: "#",
-        website: "#",
+        website: "https://yen005.vercel.app/",
       },
     },
     {
