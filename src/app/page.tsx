@@ -2,8 +2,8 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import ImpactStats from "@/components/ImpactStats";
-import Partners from "@/components/Partners";
 import EventsCalendar from "@/components/EventsCalendar";
+import FacebookFeed from "@/components/FacebookFeed";
 import MembershipCTA from "@/components/MembershipCTA";
 import Footer from "@/components/Footer";
 
@@ -14,8 +14,8 @@ export default function Home() {
       <Hero />
       <About />
       <ImpactStats />
-      <Partners />
       <EventsCalendar />
+      <FacebookFeed />
       <MembershipCTA />
       <Footer />
     </main>

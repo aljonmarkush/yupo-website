@@ -17,7 +17,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "Satoshi", "General Sans", "sans-serif"],
+        sans: ["var(--font-inter)", "sans-serif"],
+        display: ["var(--font-jakarta)", "sans-serif"],
       },
       borderRadius: {
         DEFAULT: "1rem",

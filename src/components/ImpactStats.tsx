@@ -4,10 +4,10 @@ import React from "react";
 
 const stats = [
   { number: "01+", label: "CITY-WIDE ORGANIZATION" },
-  { number: "50+", label: "ACTIVE YOUTH MEMBERS" },
-  { number: "10+", label: "PARTNER ORGANIZATIONS" },
-  { number: "10+", label: "COMMUNITY INITIATIVES" },
-  { number: "100+", label: "YOUTH REACHED" },
+  { number: "33+", label: "ACTIVE YOUTH MEMBERS" },
+  { number: "10", label: "PARTNER ORGANIZATIONS" },
+  { number: "25", label: "COMMUNITY INITIATIVES" },
+  { number: "100", label: "YOUTH REACHED" },
 ];
 
 export default function ImpactStats() {

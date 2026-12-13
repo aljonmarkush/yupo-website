@@ -15,31 +15,31 @@ export default function AdvisersPage() {
     email: string;
   } | null>(null);
 
-  // 3 Advisers with detailed executive-style profiles
+  // Advisers list with correct names, titles, and tailored bios
   const advisers = [
     {
-      name: "DR. ROWENA B. LUYABEN",
-      title: "Over-all Adviser",
-      department: "Office of the Youth Development Coordinator",
-      email: "rowena.luyaben@yupo.gov.ph",
-      bio: "Dr. Rowena B. Luyaben serves as the Over-all Adviser, bringing extensive experience in youth leadership development, educational management, and community advocacy. She provides strategic guidance for YUPO programs and ensures organizational alignment with regional and municipal development goals.",
-      image: "/images/logo/Tabuk-City-Seal.png",
+      name: "Ms. Evangeline Suma-al",
+      title: "General Adviser",
+      department: "City Special Concerns & Coordinating Office",
+      email: "evangeline.suma-al@yupo.gov.ph",
+      bio: "Ms. Evangeline Suma-al serves as the CLGU Focal Person and Adviser, guiding local government coordination and supporting youth development programs across Tabuk City.",
+      image: "/images/Executive Officers/ADV1.png",
     },
     {
-      name: "ENGR. MARK ANTHONY D. WACLIN",
-      title: "Co-Adviser / Technical Consultant",
-      department: "Technical & Project Operations",
-      email: "markanthony.waclin@yupo.gov.ph",
-      bio: "Engr. Mark Anthony D. Waclin acts as the Co-Adviser and Technical Consultant, providing critical insights into project implementation, technological integration, and structural execution of student-led initiatives across Tabuk City.",
+      name: "Mr. Rayster Ramos",
+      title: "Assistant Adviser",
+      department: "Operations & Youth Coordination",
+      email: "rayster.ramos@yupo.gov.ph",
+      bio: "Mr. Rayster Ramos provides operational support and active field mentorship, assisting the board in managing city-wide youth initiatives and grassroots peacebuilding campaigns.",
       image: "/images/logo/YUP-O_LOGO.png",
     },
     {
-      name: "HON. KEVIN DAVE T. ALNGAG",
-      title: "Youth Development Coordinator / Adviser",
-      department: "Municipal Youth Development Office",
-      email: "kevindave.alngag@yupo.gov.ph",
-      bio: "Hon. Kevin Dave T. Alngag brings dedicated public service and administrative expertise to the organization. As a key adviser, he bridges local government units with youth councils to foster sustainable development and active civic engagement.",
-      image: "/images/logo/Tabuk-City-Seal.png",
+      name: "Ms. Clark Gallema",
+      title: "KKDAT Focal Person / Adviser",
+      department: "Community Engagement & Advocacy",
+      email: "clark.gallema@yupo.gov.ph",
+      bio: "Ms. Clark Gallema contributes strategic advice on community development projects, empowering young volunteers to execute impactful outreach programs effectively.",
+      image: "/images/logo/YUP-O_LOGO.png",
     },
   ];
 
@@ -73,12 +73,12 @@ export default function AdvisersPage() {
               onClick={() => setSelectedAdviser(adviser)}
               className="flex flex-col items-center text-center group cursor-pointer"
             >
-              <div className="relative w-full h-[360px] md:h-[400px] rounded-xl overflow-hidden bg-gray-50 mb-6 shadow-sm border border-gray-100 transition-all duration-300 group-hover:shadow-md group-hover:border-yupo-yellow/50">
+              <div className="relative w-full h-[360px] md:h-[400px] rounded-2xl overflow-hidden bg-gray-100 mb-6 shadow-md border border-gray-200 transition-all duration-300 group-hover:shadow-xl group-hover:border-yupo-yellow/50">
                 <Image 
                   src={adviser.image} 
                   alt={adviser.name} 
                   fill 
-                  className="object-contain p-8 transition-transform duration-500 group-hover:scale-105" 
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105" 
                 />
                 <div className="absolute inset-0 bg-yupo-navy/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                   <span className="px-4 py-2 bg-yupo-yellow text-yupo-navy font-black text-xs uppercase tracking-wider rounded-xl shadow-lg transform translate-y-2 group-hover:translate-y-0 transition-transform">
@@ -109,12 +109,12 @@ export default function AdvisersPage() {
               ✕
             </button>
             <div className="flex flex-col md:flex-row gap-8 items-center md:items-start">
-              <div className="relative w-40 h-40 md:w-48 md:h-48 rounded-2xl overflow-hidden bg-gray-50 border border-gray-200 flex-shrink-0 shadow-inner">
+              <div className="relative w-40 h-40 md:w-48 md:h-48 rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 flex-shrink-0 shadow-inner">
                 <Image
                   src={selectedAdviser.image}
                   alt={selectedAdviser.name}
                   fill
-                  className="object-contain p-4"
+                  className="object-cover object-top"
                 />
               </div>
               <div className="flex flex-col text-center md:text-left">
@@ -130,9 +130,11 @@ export default function AdvisersPage() {
                 <p className="text-xs md:text-sm text-gray-600 leading-relaxed mb-6">
                   {selectedAdviser.bio}
                 </p>
-                <div className="text-xs font-bold text-yupo-navy bg-yupo-yellow/20 px-4 py-2 rounded-xl inline-block self-center md:self-start">
-                  Contact: {selectedAdviser.email}
-                </div>
+                {selectedAdviser.email && (
+                  <div className="text-xs font-bold text-yupo-navy bg-yupo-yellow/20 px-4 py-2 rounded-xl inline-block self-center md:self-start">
+                    Contact: {selectedAdviser.email}
+                  </div>
+                )}
               </div>
             </div>
           </div>
