@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 
 // Replace with your official Google Form / application link
-const APPLICATION_FORM_URL = "https://forms.gle/YOUR-FORM-LINK-HERE";
+const APPLICATION_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSd1vj5Bq4aoIwjwnALBknaccWTCFQv7VxVAintDsGp-7jofQQ/viewform?usp=header";
 const STORAGE_KEY = "yupo_recruitment_popup_dismissed_v2";
 const PILL_STORAGE_KEY = "yupo_recruitment_pill_dismissed_v2";
 
