@@ -1,0 +1,104 @@
+{
+  "updatedAt": "2026-12-20T00:00:00.000Z",
+  "maintenance": {
+    "enabled": false,
+    "headline": "Scheduled Website Maintenance",
+    "message": "We are currently updating the Youth United for Peace Organization (YUP-O) platform to serve Tabuk City youth even better. Please check back shortly.",
+    "estimatedReturn": "Back online shortly"
+  },
+  "settings": {
+    "organizationName": "Youth United for Peace Organization (YUP-O)",
+    "contactEmail": "contact@yupo-tabuk.org",
+    "facebookUrl": "https://www.facebook.com/profile.php?id=61580161586309",
+    "membershipFormUrl": "/work-in-progress",
+    "calendarSrc": "en.philippines%23holiday%40group.v.calendar.google.com",
+    "announcementBanner": ""
+  },
+  "impactStats": [
+    {
+      "id": "schools",
+      "label": "Partner Schools",
+      "target": 21,
+      "suffix": "+",
+      "detail": "High schools, colleges & universities across Tabuk City",
+      "barPercent": 88
+    },
+    {
+      "id": "leaders",
+      "label": "Active Youth Leaders",
+      "target": 500,
+      "suffix": "+",
+      "detail": "Student officers, volunteers & community advocates",
+      "barPercent": 94
+    },
+    {
+      "id": "initiatives",
+      "label": "Community Initiatives",
+      "target": 35,
+      "suffix": "+",
+      "detail": "Peace dialogues, tree-planting & leadership workshops",
+      "barPercent": 82
+    },
+    {
+      "id": "mission",
+      "label": "Youth-Driven Mission",
+      "target": 100,
+      "suffix": "%",
+      "detail": "Built by and for the next generation of changemakers",
+      "barPercent": 100
+    }
+  ],
+  "news": [
+    {
+      "id": "1",
+      "title": "YUP-O Launches Comprehensive Youth Leadership Training Program",
+      "category": "Programs",
+      "date": "August 5, 2026",
+      "author": "YUP-O Secretariat",
+      "excerpt": "Empowering the next generation of Tabuk leaders through intensive workshops, mentorship sessions, and collaborative community projects.",
+      "content": [
+        "YUP-O has officially launched its most comprehensive Youth Leadership Training Program to date, aimed at equipping student leaders and organizational representatives across Tabuk City with advanced administrative, communication, and project management skills.",
+        "The initiative features weekend workshops, mentorship sessions with community leaders, and hands-on collaborative projects designed to address local grassroots challenges."
+      ],
+      "image": "/images/logo/YUP-O_LOGO.png",
+      "readTime": "4 min read",
+      "published": true
+    },
+    {
+      "id": "2",
+      "title": "Annual Youth for Peace Summit Gathers Schools Across Tabuk City",
+      "category": "Events",
+      "date": "July 28, 2026",
+      "author": "Events Committee",
+      "excerpt": "Representatives from over 20 high schools and universities converged to discuss peace-building initiatives and collaborative regional outreach.",
+      "content": [
+        "Representatives from over 20 high schools, colleges, and universities across Tabuk City converged for the Annual Youth for Peace Summit."
+      ],
+      "image": "/images/logo/Tabuk-City-Seal.png",
+      "readTime": "5 min read",
+      "published": true
+    }
+  ],
+  "initiatives": [
+    {
+      "id": "1",
+      "title": "Youth Leadership Training & Governance Program",
+      "category": "Leadership",
+      "status": "Ongoing",
+      "date": "Q1 - Q4 2026",
+      "excerpt": "Equipping student council officers and organization leaders with advanced administrative skills and transparency frameworks.",
+      "impact": "50+ School Organizations Reached",
+      "image": "/images/logo/YUP-O_LOGO.png"
+    },
+    {
+      "id": "2",
+      "title": "Inter-School Peace & Unity Summit",
+      "category": "Advocacy",
+      "status": "Active",
+      "date": "Annual Event",
+      "excerpt": "Fostering solidarity and collaborative regional outreach among high schools, colleges, and universities across the Cordillera region.",
+      "impact": "20+ Partner Institutions",
+      "image": "/images/logo/Tabuk-City-Seal.png"
+    }
+  ]
+}

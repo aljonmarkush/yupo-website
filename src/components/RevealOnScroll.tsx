@@ -2,13 +2,28 @@
 
 import React, { useEffect, useRef, useState } from "react";
 
+type RevealVariant = "up" | "zoom" | "blur" | "pan-left" | "pan-right";
+
 interface RevealOnScrollProps {
   children: React.ReactNode;
+  variant?: RevealVariant;
   delay?: number;
 }
 
+const hiddenClasses: Record<RevealVariant, string> = {
+  up: "opacity-0 translate-y-10",
+  zoom: "opacity-0 scale-[0.95] translate-y-6",
+  blur: "opacity-0 blur-sm scale-[0.98] translate-y-4",
+  "pan-left": "opacity-0 translate-x-10",
+  "pan-right": "opacity-0 -translate-x-10",
+};
+
+const visibleClasses =
+  "opacity-100 translate-y-0 translate-x-0 scale-100 blur-0";
+
 export default function RevealOnScroll({
   children,
+  variant = "up",
   delay = 0,
 }: RevealOnScrollProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -36,11 +51,42 @@ export default function RevealOnScroll({
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-700 ease-out will-change-transform ${
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+      className={`transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
+        visible ? visibleClasses : hiddenClasses[variant]
       }`}
     >
       {children}
+    </div>
+  );
+}
+
+export function ScrollProgressBar() {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight > 0) {
+        setProgress((scrollTop / docHeight) * 100);
+      }
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (
+    <div
+      aria-hidden="true"
+      className="fixed top-0 left-0 right-0 h-[3px] z-[60] pointer-events-none bg-transparent"
+    >
+      <div
+        className="h-full bg-gradient-to-r from-yupo-blue via-yupo-yellow to-amber-300 transition-[width] duration-75 ease-out shadow-[0_0_12px_rgba(250,204,21,0.7)]"
+        style={{ width: `${progress}%` }}
+      />
     </div>
   );
 }

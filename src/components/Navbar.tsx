@@ -8,8 +8,8 @@ import { Menu, X, ChevronDown, ArrowRight } from "lucide-react";
 
 const navLinks = [
   { name: "About", href: "/about" },
-  { name: "Initiatives", href: "/work-in-progress" }, // Change back to "/initiatives" when ready
-  { name: "Programs", href: "/work-in-progress" },
+  { name: "Initiatives", href: "/initiatives" }, // Change back to "/initiatives" when ready
+  { name: "Programs", href: "/programs" },
 ];
 
 const leadershipSubLinks = [
@@ -141,9 +141,9 @@ export default function Navbar() {
           </div>
 
           <Link
-            href="/work-in-progress"
+            href="/news"
             className={`relative py-1 transition-colors hover:text-yupo-yellow ${
-              pathname === "/work-in-progress"
+              pathname === "/news"
                 ? "text-yupo-yellow"
                 : scrolled
                 ? "text-yupo-navy"
