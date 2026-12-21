@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import RevealOnScroll, { ScrollProgressBar } from "@/components/RevealOnScroll";
+import { ScrollProgressBar } from "@/components/RevealOnScroll";
 import {
   Facebook,
   Twitter,
@@ -363,8 +363,13 @@ export default function LeadershipPage() {
 
     return (
       <div key={key} className="flex flex-col items-center text-center group">
-        {/* Portrait / Studio Emblem Frame */}
-        <div className="relative w-full h-[400px] md:h-[440px] rounded-2xl overflow-hidden bg-gray-100 mb-6 shadow-md transition-all duration-300 group-hover:shadow-xl">
+        {/* Portrait / Studio Emblem Frame — directly tappable on mobile */}
+        <div
+          onClick={() => !isVacant && setSelectedLeader(leader)}
+          className={`relative w-full h-[380px] sm:h-[400px] md:h-[440px] rounded-2xl overflow-hidden bg-gray-100 mb-6 shadow-md transition-all duration-300 group-hover:shadow-xl ${
+            !isVacant ? "cursor-pointer" : ""
+          }`}
+        >
           {isPlaceholder ? (
             <div className="relative w-full h-full bg-gradient-to-br from-[#070f26] via-yupo-navy to-[#0c235c] flex flex-col items-center justify-center p-8">
               <div
@@ -381,6 +386,7 @@ export default function LeadershipPage() {
                   src={leader.image}
                   alt={leader.name || leader.position}
                   fill
+                  sizes="160px"
                   className="object-cover scale-[1.05]"
                 />
               </div>
@@ -396,6 +402,7 @@ export default function LeadershipPage() {
               src={leader.image}
               alt={leader.name || leader.position}
               fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
             />
           )}
@@ -405,7 +412,10 @@ export default function LeadershipPage() {
             <div className="absolute inset-0 bg-yupo-navy/45 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
               <button
                 type="button"
-                onClick={() => setSelectedLeader(leader)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedLeader(leader);
+                }}
                 className="w-full py-3 bg-yupo-yellow text-yupo-navy font-black text-xs uppercase tracking-wider rounded-xl shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 flex items-center justify-center gap-2 hover:bg-white"
               >
                 View Profile <ExternalLink size={14} />
@@ -535,44 +545,40 @@ export default function LeadershipPage() {
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-20 md:py-28 space-y-24">
         {/* --- EXECUTIVE OFFICERS SECTION --- */}
-        <RevealOnScroll variant="up">
-          <section>
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-yupo-blue block mb-2">
-                Executive Committee
-              </span>
-              <h2 className="font-sans text-3xl md:text-5xl font-black tracking-tighter uppercase text-yupo-navy [-webkit-text-stroke:1px_currentColor]">
-                Executive <span className="text-yupo-blue">Officers</span>
-              </h2>
-            </div>
+        <section>
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-yupo-blue block mb-2">
+              Executive Committee
+            </span>
+            <h2 className="font-sans text-3xl md:text-5xl font-black tracking-tighter uppercase text-yupo-navy [-webkit-text-stroke:1px_currentColor]">
+              Executive <span className="text-yupo-blue">Officers</span>
+            </h2>
+          </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 max-w-7xl mx-auto">
-              {executiveOfficers.map((leader, idx) =>
-                renderLeaderCard(leader, `exec-${idx}`)
-              )}
-            </div>
-          </section>
-        </RevealOnScroll>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 max-w-7xl mx-auto">
+            {executiveOfficers.map((leader, idx) =>
+              renderLeaderCard(leader, `exec-${idx}`)
+            )}
+          </div>
+        </section>
 
         {/* --- DIRECTORATE SECTION --- */}
-        <RevealOnScroll variant="up">
-          <section className="pt-20 border-t border-gray-200">
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-yupo-blue block mb-2">
-                Committee Heads
-              </span>
-              <h2 className="font-sans text-3xl md:text-5xl font-black tracking-tighter uppercase text-yupo-navy [-webkit-text-stroke:1px_currentColor]">
-                The <span className="text-yupo-blue">Directorate</span>
-              </h2>
-            </div>
+        <section className="pt-20 border-t border-gray-200">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-yupo-blue block mb-2">
+              Committee Heads
+            </span>
+            <h2 className="font-sans text-3xl md:text-5xl font-black tracking-tighter uppercase text-yupo-navy [-webkit-text-stroke:1px_currentColor]">
+              The <span className="text-yupo-blue">Directorate</span>
+            </h2>
+          </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 max-w-7xl mx-auto">
-              {directorateOfficers.map((leader, idx) =>
-                renderLeaderCard(leader, `dir-${idx}`)
-              )}
-            </div>
-          </section>
-        </RevealOnScroll>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 max-w-7xl mx-auto">
+            {directorateOfficers.map((leader, idx) =>
+              renderLeaderCard(leader, `dir-${idx}`)
+            )}
+          </div>
+        </section>
       </div>
 
       {/* Leader Profile Modal */}
@@ -597,6 +603,7 @@ export default function LeadershipPage() {
                       src={selectedLeader.image}
                       alt={selectedLeader.name || selectedLeader.position}
                       fill
+                      sizes="144px"
                       className="object-cover scale-[1.05]"
                     />
                   </div>

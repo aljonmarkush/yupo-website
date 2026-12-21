@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import RevealOnScroll, { ScrollProgressBar } from "@/components/RevealOnScroll";
+import { ScrollProgressBar } from "@/components/RevealOnScroll";
 
 interface OrganizationRep {
   name: string;
@@ -83,63 +83,61 @@ export default function RepresentativesPage() {
       </section>
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 py-20 md:py-24">
-        <RevealOnScroll variant="up">
-          {/* Representative Cards Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16 max-w-7xl mx-auto">
-            {representatives.map((org) => {
-              const isPlaceholder = org.image === PLACEHOLDER_LOGO;
+        {/* Representative Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16 max-w-7xl mx-auto">
+          {representatives.map((org) => {
+            const isPlaceholder = org.image === PLACEHOLDER_LOGO;
 
-              return (
-                <div
-                  key={org.name}
-                  className="flex flex-col items-center text-center group"
-                >
-                  <div className="relative w-full h-[360px] md:h-[400px] rounded-2xl overflow-hidden bg-gray-100 mb-6 shadow-md border border-gray-200/80 transition-all duration-300 group-hover:shadow-xl group-hover:-translate-y-1">
-                    {isPlaceholder ? (
-                      <div className="relative w-full h-full bg-gradient-to-br from-[#070f26] via-yupo-navy to-[#0c235c] flex items-center justify-center p-6">
-                        <div
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 opacity-[0.07]"
-                          style={{
-                            backgroundImage:
-                              "radial-gradient(rgba(255,255,255,0.8) 1px, transparent 0)",
-                            backgroundSize: "18px 18px",
-                          }}
-                        />
-                        <div className="relative w-36 h-36 rounded-full overflow-hidden shadow-2xl ring-2 ring-white/15 group-hover:ring-yupo-yellow/60 transition-all duration-500 group-hover:scale-105">
-                          <Image
-                            src={org.image}
-                            alt={org.name}
-                            fill
-                            sizes="144px"
-                            className="object-cover scale-[1.05]"
-                          />
-                        </div>
-                      </div>
-                    ) : (
-                      <Image
-                        src={org.image}
-                        alt={org.name}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                        className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            return (
+              <div
+                key={org.name}
+                className="flex flex-col items-center text-center group"
+              >
+                <div className="relative w-full h-[360px] md:h-[400px] rounded-2xl overflow-hidden bg-gray-100 mb-6 shadow-md border border-gray-200/80 transition-all duration-300 group-hover:shadow-xl group-hover:-translate-y-1">
+                  {isPlaceholder ? (
+                    <div className="relative w-full h-full bg-gradient-to-br from-[#070f26] via-yupo-navy to-[#0c235c] flex items-center justify-center p-6">
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 opacity-[0.07]"
+                        style={{
+                          backgroundImage:
+                            "radial-gradient(rgba(255,255,255,0.8) 1px, transparent 0)",
+                          backgroundSize: "18px 18px",
+                        }}
                       />
-                    )}
-                  </div>
-
-                  <h3 className="font-sans text-sm md:text-base font-black tracking-tight text-yupo-navy uppercase mb-1 leading-snug group-hover:text-yupo-blue transition-colors">
-                    {org.name}
-                  </h3>
-                  {org.representative && (
-                    <p className="text-xs text-gray-500 font-semibold uppercase tracking-wide">
-                      {org.representative}
-                    </p>
+                      <div className="relative w-36 h-36 rounded-full overflow-hidden shadow-2xl ring-2 ring-white/15 group-hover:ring-yupo-yellow/60 transition-all duration-500 group-hover:scale-105">
+                        <Image
+                          src={org.image}
+                          alt={org.name}
+                          fill
+                          sizes="144px"
+                          className="object-cover scale-[1.05]"
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <Image
+                      src={org.image}
+                      alt={org.name}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    />
                   )}
                 </div>
-              );
-            })}
-          </div>
-        </RevealOnScroll>
+
+                <h3 className="font-sans text-sm md:text-base font-black tracking-tight text-yupo-navy uppercase mb-1 leading-snug group-hover:text-yupo-blue transition-colors">
+                  {org.name}
+                </h3>
+                {org.representative && (
+                  <p className="text-xs text-gray-500 font-semibold uppercase tracking-wide">
+                    {org.representative}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
 
       <Footer />

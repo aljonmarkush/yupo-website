@@ -33,6 +33,23 @@ export default function RevealOnScroll({
     const el = ref.current;
     if (!el) return;
 
+    // Reveal immediately if reduced motion is enabled or IntersectionObserver is unavailable
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+
+    // Reveal immediately if already inside or above the viewport on mount
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      setVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -40,7 +57,7 @@ export default function RevealOnScroll({
           observer.unobserve(el);
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0, rootMargin: "0px" }
     );
 
     observer.observe(el);
@@ -51,8 +68,10 @@ export default function RevealOnScroll({
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform ${
-        visible ? visibleClasses : hiddenClasses[variant]
+      className={`transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        visible
+          ? visibleClasses
+          : `will-change-transform ${hiddenClasses[variant]}`
       }`}
     >
       {children}
@@ -68,9 +87,7 @@ export function ScrollProgressBar() {
       const scrollTop = window.scrollY;
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
-      if (docHeight > 0) {
-        setProgress((scrollTop / docHeight) * 100);
-      }
+      setProgress(docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0);
     };
 
     handleScroll();
